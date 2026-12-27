@@ -1,8 +1,8 @@
 // ===== GANTI DATA KONTAK DI SINI =====
 const KONTAK = {
-  wa: '6281234567890',                 // format 62..., tanpa + atau spasi
-  ig: 'username_instagram',            // tanpa @
-  linkedin: 'username-linkedin',       // bagian setelah linkedin.com/in/
+  wa: '6289501116959',                 // format 62..., tanpa + atau spasi
+  ig: 'zahramahrr',                    // tanpa @
+  linkedin: 'zahramaharaniii',         // bagian setelah linkedin.com/in/
   email: 'emailanda@example.com',
   cv: 'CV-Zahra-Maharani.pdf'          // taruh file PDF di folder yang sama
 };
@@ -14,7 +14,7 @@ const $$ = s => [...document.querySelectorAll(s)];
 const URLS = {
   wa: `https://wa.me/${KONTAK.wa}`,
   ig: `https://instagram.com/${KONTAK.ig}`,
-  linkedin: `https://linkedin.com/in/${KONTAK.linkedin}`,
+  linkedin: `https://www.linkedin.com/in/${KONTAK.linkedin}`,
   email: `mailto:${KONTAK.email}`,
   cv: KONTAK.cv
 };
@@ -32,7 +32,7 @@ $$('[data-link]').forEach(a => {
   if (k === 'cv') a.setAttribute('download', '');
   else if (k !== 'email') { a.target = '_blank'; a.rel = 'noopener'; }
 });
-const TEKS = { wa: '+' + KONTAK.wa, ig: '@' + KONTAK.ig, linkedin: 'in/' + KONTAK.linkedin, email: KONTAK.email };
+const TEKS = { wa: '+62 895-0111-6959', ig: '@' + KONTAK.ig, linkedin: 'Zahra Maharani', email: KONTAK.email };
 $$('[data-text]').forEach(e => e.textContent = TEKS[e.dataset.text]);
 $('#year').textContent = new Date().getFullYear();
 
