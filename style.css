@@ -29,7 +29,7 @@ nav a.active{background:linear-gradient(135deg,var(--peach),#ff9a7b);color:var(-
 section{max-width:1150px;margin:auto;padding:90px 24px}
 h2{font-size:clamp(2rem,4vw,2.8rem);text-align:center}
 .sub{text-align:center;color:var(--muted);margin-bottom:36px}
-.hero{min-height:100vh;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding-top:120px}
+.hero{min-height:min(100vh,820px);min-height:min(100svh,820px);display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding:112px 24px 56px}
 .badge{display:inline-flex;align-items:center;gap:10px;padding:8px 18px;border-radius:50px;background:#fff;border:1px solid #f6cbbb;font-size:.85rem;font-weight:600}
 .badge b{width:9px;height:9px;flex:none;border-radius:50%;background:var(--sage);box-shadow:0 0 0 4px #6fa89a33}
 h1{font-size:clamp(2.6rem,6vw,4.6rem);margin:20px 0 8px}
@@ -112,11 +112,17 @@ dialog form{margin-top:16px;text-align:right}
 @keyframes blink{50%{opacity:0}}
 @keyframes pop{from{opacity:0;transform:scale(.92)}}
 
+@media(orientation:portrait){
+ .hero{min-height:auto;padding:116px 24px 48px}
+ section{padding:64px 24px}
+}
 @media(max-width:920px){
  nav{position:absolute;top:76px;left:5%;right:5%;flex-direction:column;border-radius:22px;background:#fff;box-shadow:0 20px 40px #b9604a33;display:none;text-align:center}
  nav.open{display:flex}
  #menuBtn{display:block}
  .actions>.btn{display:none}
+ section{padding:56px 20px}
+ .hero{min-height:auto;padding:102px 20px 42px;gap:30px}
  .hero,.about-grid,.contact-grid{grid-template-columns:1fr}
  .scroll-btns{display:none}
 }
@@ -202,7 +208,8 @@ dialog form{margin-top:16px;text-align:right}
 .cert-note code{padding:2px 7px;border-radius:6px;background:var(--soft);color:var(--ink);font-size:.83rem}
 
 @media(max-width:680px){
-  .page-hero{padding-top:116px}
+  .page-hero{padding:104px 20px 28px}
+  .cv-section,.cert-section{padding-top:28px}
   .cv-bar{padding:16px}
   .cv-viewer{padding:10px}
   .cv-frame{height:62vh}
