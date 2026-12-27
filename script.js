@@ -3,8 +3,8 @@ const KONTAK = {
   wa: '6289501116959',                 // format 62..., tanpa + atau spasi
   ig: 'zahramahrr',                    // tanpa @
   linkedin: 'zahramaharaniii',         // bagian setelah linkedin.com/in/
-  email: 'emailanda@example.com',
-  cv: 'CV-Zahra-Maharani.pdf'          // taruh file PDF di folder yang sama
+  email: 'zahramhrn28@gmail.com',
+  cv: 'assets/dokumen/CV-ATLM_Zahra Maharani.pdf'
 };
 
 const $ = s => document.querySelector(s);
@@ -16,7 +16,7 @@ const URLS = {
   ig: `https://instagram.com/${KONTAK.ig}`,
   linkedin: `https://www.linkedin.com/in/${KONTAK.linkedin}`,
   email: `mailto:${KONTAK.email}`,
-  cv: KONTAK.cv
+  cv: encodeURI(KONTAK.cv)
 };
 const ICONS = {
   wa: ['WhatsApp', '<path d="M4 20l1.3-4A8.5 8.5 0 1 1 8 18.700z"/><path d="M9 8.500c0 3.500 3 6.500 6.500 6.500l1-1.500-2.500-1-1 1c-1.200-.500-2.500-1.800-3-3l1-1-1-2.500z"/>'],
@@ -52,7 +52,7 @@ const io = new IntersectionObserver(es => es.forEach(e => {
 $$('.reveal').forEach(el => io.observe(el));
 
 // Efek mengetik
-const roles = ['Ahli Laboratorium Medis', 'Analis Spesimen Klinik', 'Peduli Mutu & Keselamatan Pasien'];
+const roles = ['Ahli Teknologi Laboratorium Medik', 'Flebotomis & Pengendali Mutu Lab', 'Alumni Cumlaude Poltekkes Jakarta III'];
 let r = 0, c = roles[0].length, del = true;
 (function type() {
   c += del ? -1 : 1;
@@ -71,7 +71,8 @@ function onScroll() {
   current = 0;
   sections.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * .4) current = i; });
   if (innerHeight + scrollY >= document.body.scrollHeight - 5) current = sections.length - 1;
-  links.forEach((a, i) => a.classList.toggle('active', i === current));
+  const activeId = '#' + sections[current].id;
+  links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === activeId));
 }
 addEventListener('scroll', onScroll, { passive: true });
 onScroll();
